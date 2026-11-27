@@ -22,10 +22,36 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2396956954169489');
-fbq('track', 'PageView');
+// Пікселі: основний + старий (перехідний період; щоб прибрати — видалити його ID тут і в <noscript> нижче)
+window.META_PIXEL_IDS = ['1096185810129869', '2396956954169489'];
+if (!window.__metaPixelInit) {
+  window.__metaPixelInit = true;
+  window.META_PIXEL_IDS.forEach(function (id) { fbq('init', id); });
+  fbq('track', 'PageView');
+  // Усі події — тільки через trackEvent (без персональних даних)
+  window.trackEvent = function (name, params, opts) {
+    try { if (typeof window.fbq === 'function') { if (opts) window.fbq('track', name, params || {}, opts); else window.fbq('track', name, params || {}); } } catch (e) {}
+  };
+  // Для Lead: спільний event_id браузера і CAPI + fbp/fbc (сайт і API на різних доменах — cookies на сервер не доходять)
+  window.metaLeadMeta = function () {
+    var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+    var fbc = ck('_fbc'), q = location.search.match(/[?&]fbclid=([^&]+)/);
+    if (!fbc && q) fbc = 'fb.1.' + Date.now() + '.' + decodeURIComponent(q[1]);
+    return { event_id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10), fbp: ck('_fbp'), fbc: fbc, event_source_url: location.href.split('#')[0] };
+  };
+  // Contact: дзвінок і месенджери на всіх сторінках
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var ch = /^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
+      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '';
+    if (ch) window.trackEvent('Contact', { content_name: ch });
+  }, true);
+}
 </script>
 <noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1096185810129869&ev=PageView&noscript=1"
+/><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2396956954169489&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -367,7 +393,7 @@ src="https://www.facebook.com/tr?id=2396956954169489&ev=PageView&noscript=1"
 
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/route.js?v=ae2630a9" defer></script>
+<script src="/route.js?v=62942ab6" defer></script>
 
 <script>
 function go(){sessionStorage.setItem('tf',JSON.stringify({from:'Львів',to:'Вінниця'}));window.location='/';return false;}
@@ -375,16 +401,10 @@ function go(){sessionStorage.setItem('tf',JSON.stringify({from:'Львів',to:'
 
 <!-- Meta Pixel Events -->
 <script>
-// Дзвінок → Contact
-document.querySelectorAll('a[href^="tel:"]').forEach(function(el){
-  el.addEventListener('click', function(){
-    fbq('track', 'Contact', {content_name: 'phone_call'});
-  });
-});
-// Замовити (go() → Telegram) → Lead
+// Замовити (go() → форма на головній) → Contact; дзвінок і месенджери — у сніпеті в <head>, Lead — тільки після успішної заявки
 document.querySelectorAll('a[onclick*="go()"]').forEach(function(el){
   el.addEventListener('click', function(){
-    fbq('track', 'Lead', {content_name: 'order_button'});
+    if (typeof trackEvent === 'function') trackEvent('Contact', {content_name: 'order_button'});
   });
 });
 </script>

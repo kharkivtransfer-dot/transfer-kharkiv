@@ -6,7 +6,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var track = function () { try { if (typeof gtag === 'function') gtag.apply(null, arguments); } catch (e) {} };
-  var fb = function () { try { if (typeof fbq === 'function') fbq.apply(null, arguments); } catch (e) {} };
+  var trackEvent = window.trackEvent || function () {};  // Meta Pixel helper from the <head> snippet
 
   /* ---------- Route pages: entrance + spotlight hooks on the existing markup ---------- */
   [].forEach.call(document.querySelectorAll('.section .wrap > *, .faq-section details, .faq-title, .cta-box, .related-routes'), function (el) { if (!el.closest('.hero')) el.classList.add('reveal'); });
@@ -151,11 +151,12 @@
     var phoneRaw = $('#cb-phone').value || '';
     if (!phoneValid(phoneRaw)) { setErr('cb-phone', true); $('#cb-phone').focus(); return; }
     var btn = $('#cbBtn');
+    var meta = window.metaLeadMeta ? window.metaLeadMeta() : {};
     cbSending = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Відправляємо...';
     try {
-      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phoneRaw.trim(), honeypot: '' }) });
+      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta)) });
       if (res.ok) {
-        fb('track', 'Contact', { content_name: 'callback_submit' });
+        trackEvent('Lead', { content_name: 'callback' }, { eventID: meta.event_id });
         $('#callbackModal').classList.add('sent');
         setTimeout(function () { if ($('#callbackModal').classList.contains('sent')) closeModal(); }, 3500);
       } else if (res.status === 429) {
@@ -189,6 +190,6 @@
     var tg = e.target.closest && e.target.closest('[data-tg]');
     if (tg) track('event', 'telegram_click', { method: 'bot' });
     var cb = e.target.closest && e.target.closest('[data-action="openCallback"], [data-action="closeMenuOpenCallback"]');
-    if (cb) { fb('track', 'InitiateCheckout', { content_name: 'callback_open' }); if (typeof gtag_report_conversion === 'function') gtag_report_conversion(); }
+    if (cb) { trackEvent('InitiateCheckout', { content_name: 'callback_open' }); if (typeof gtag_report_conversion === 'function') gtag_report_conversion(); }
   }, true);
 })();

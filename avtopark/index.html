@@ -22,10 +22,36 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2396956954169489');
-fbq('track', 'PageView');
+// Пікселі: основний + старий (перехідний період; щоб прибрати — видалити його ID тут і в <noscript> нижче)
+window.META_PIXEL_IDS = ['1096185810129869', '2396956954169489'];
+if (!window.__metaPixelInit) {
+  window.__metaPixelInit = true;
+  window.META_PIXEL_IDS.forEach(function (id) { fbq('init', id); });
+  fbq('track', 'PageView');
+  // Усі події — тільки через trackEvent (без персональних даних)
+  window.trackEvent = function (name, params, opts) {
+    try { if (typeof window.fbq === 'function') { if (opts) window.fbq('track', name, params || {}, opts); else window.fbq('track', name, params || {}); } } catch (e) {}
+  };
+  // Для Lead: спільний event_id браузера і CAPI + fbp/fbc (сайт і API на різних доменах — cookies на сервер не доходять)
+  window.metaLeadMeta = function () {
+    var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+    var fbc = ck('_fbc'), q = location.search.match(/[?&]fbclid=([^&]+)/);
+    if (!fbc && q) fbc = 'fb.1.' + Date.now() + '.' + decodeURIComponent(q[1]);
+    return { event_id: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10), fbp: ck('_fbp'), fbc: fbc, event_source_url: location.href.split('#')[0] };
+  };
+  // Contact: дзвінок і месенджери на всіх сторінках
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var ch = /^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
+      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '';
+    if (ch) window.trackEvent('Contact', { content_name: ch });
+  }, true);
+}
 </script>
 <noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1096185810129869&ev=PageView&noscript=1"
+/><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2396956954169489&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -1600,7 +1626,7 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var track = function () { try { if (typeof gtag === 'function') gtag.apply(null, arguments); } catch (e) {} };
-  var fb = function () { try { if (typeof fbq === 'function') fbq.apply(null, arguments); } catch (e) {} };
+  var trackEvent = window.trackEvent || function () {};  // Meta Pixel helper from the <head> snippet
 
   /* ---------- Header ---------- */
   var hdr = $('#hdr');
@@ -1739,11 +1765,12 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
     var phoneRaw = $('#cb-phone').value || '';
     if (!phoneValid(phoneRaw)) { setErr('cb-phone', true); $('#cb-phone').focus(); return; }
     var btn = $('#cbBtn');
+    var meta = window.metaLeadMeta ? window.metaLeadMeta() : {};
     cbSending = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Відправляємо...';
     try {
-      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phoneRaw.trim(), honeypot: '' }) });
+      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta)) });
       if (res.ok) {
-        fb('track', 'Contact', { content_name: 'callback_submit' });
+        trackEvent('Lead', { content_name: 'callback' }, { eventID: meta.event_id });
         $('#callbackModal').classList.add('sent');
         setTimeout(function () { if ($('#callbackModal').classList.contains('sent')) closeModal(); }, 3500);
       } else if (res.status === 429) {
@@ -2061,11 +2088,11 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
   window.gtag_report_conversion = gtag_report_conversion;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-    if (a) { fb('track', 'Contact', { content_name: 'phone_call' }); gtag_report_conversion(); return; }
+    if (a) { gtag_report_conversion(); return; }  // Meta Contact for tel: comes from the <head> snippet
     var tg = e.target.closest && e.target.closest('[data-tg]');
     if (tg) track('event', 'telegram_click', { method: 'bot' });
     var cb = e.target.closest && e.target.closest('[data-action="openCallback"], [data-action="closeMenuOpenCallback"]');
-    if (cb) { fb('track', 'InitiateCheckout', { content_name: 'callback_open' }); gtag_report_conversion(); }
+    if (cb) { trackEvent('InitiateCheckout', { content_name: 'callback_open' }); gtag_report_conversion(); }
   }, true);
 })();
 
