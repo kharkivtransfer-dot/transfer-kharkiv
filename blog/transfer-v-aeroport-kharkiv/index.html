@@ -202,11 +202,12 @@ footer a{color:var(--gray);font-size:13px;text-decoration:none}footer a:hover{co
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ny.css?v=e47ebea4">
 <!-- /tk-kit -->
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" data-ny-header>
   <a href="/" class="logo"><b>TRANSFER</b><span>KHARKIV</span></a>
   <a href="tel:+380633094949" class="nav-phone">+38 063 309 49 49</a>
   <a href="/" class="btn btn-p">Замовити</a>
@@ -503,5 +504,8 @@ function toggleFaq(btn){const item=btn.closest('.faq-item');const isOpen=item.cl
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
+<!-- tk-kit-js -->
+<script src="/ny.js?v=71a4ce7a" defer></script>
+<!-- /tk-kit-js -->
 </body>
 </html>

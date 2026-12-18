@@ -1,0 +1,55 @@
+/* Transfer Kharkiv — новорічний шар. Підключається на всіх сторінках. Вимикається: прибрати ny.css/ny.js або <html data-ny="off">. */
+@keyframes nySnow{0%{transform:translate3d(0,-12vh,0)}100%{transform:translate3d(0,112vh,0)}}
+@keyframes nyDriftA{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes nyDriftB{from{transform:translateX(40px)}to{transform:translateX(-40px)}}
+@keyframes nyTwinkle{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.35;filter:brightness(.6)}}
+@keyframes nySway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes nyGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,97,0)}50%{box-shadow:0 0 24px 2px rgba(255,200,97,.28)}}
+.ny-garland{position:absolute;left:0;right:0;top:100%;height:30px;margin-top:-4px;pointer-events:none;z-index:1}
+.ny-garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ny-bulb{position:absolute;width:0;height:0}
+.ny-bulb i{position:absolute;left:-2px;top:-1px;width:4px;height:4px;border-radius:1px;background:#3A4A66}
+.ny-bulb b{position:absolute;left:-4px;top:2px;width:8px;height:11px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;animation:nyTwinkle var(--d,2s) ease-in-out var(--dl,0s) infinite}
+.ny-snow{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
+.ny-snow>span{position:absolute;top:0;animation:nySnow var(--d) linear var(--dl) infinite;will-change:transform}
+.ny-snow>span>i{display:block;border-radius:50%;background:#F4F8FF;animation:var(--dr) var(--dd) ease-in-out var(--dl) infinite alternate}
+.ny-paused .ny-snow>span,.ny-paused .ny-snow>span>i,.ny-paused .ny-bulb b{animation-play-state:paused}
+.ny-forest{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;z-index:1;overflow:hidden}
+.ny-forest>svg.hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px}
+.ny-fir{position:absolute}
+.ny-fir svg{display:block;width:100%;height:100%;overflow:visible}
+.ny-fir circle{animation:nyTwinkle 2s ease-in-out infinite}
+.ny-footer-snow{position:absolute;left:0;right:0;top:-1px;height:22px;pointer-events:none;z-index:1}
+.ny-footer-snow svg{display:block;width:100%;height:100%}
+.ny-badge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid rgba(255,200,97,.34);background:linear-gradient(90deg,rgba(255,200,97,.12),rgba(91,134,240,.08));animation:nyGlow 3.6s ease-in-out infinite;font:700 13px/1.2 Manrope,system-ui,sans-serif;color:#EEF2F7}
+.ny-badge a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px dashed rgba(255,200,97,.6);background:rgba(8,16,30,.6);font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#FFC861;text-decoration:none}
+.ny-badge a:hover{background:rgba(255,200,97,.14);color:#FFE3A6}
+@media (max-width:767px){.ny-forest{height:120px}.ny-forest>svg.hill{height:54px}}
+@media (prefers-reduced-motion:reduce){.ny-snow{display:none}.ny-bulb b,.ny-fir circle,.ny-badge{animation:none!important}}
+/* ── Тільки головна (розмітка data-ny у index.html): видно лише коли шар увімкнено (html.ny-on ставить ny.js) ── */
+@keyframes nySpark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.ny-deco{display:none}
+.ny-on .ny-deco{display:block}
+.ny-baubles{position:absolute;top:76px;right:max(32px,calc((100vw - 1240px) / 2 + 40px));width:300px;height:330px;z-index:2;pointer-events:none}
+.ny-on .ny-baubles{display:none}
+@media (min-width:1080px){.ny-on .ny-baubles{display:block}}
+.ny-bb{position:absolute;top:0;width:2px;transform-origin:50% 0;animation:nySway var(--d) ease-in-out var(--dl) infinite}
+.ny-bb>i{position:absolute;left:0;top:0;width:1px;height:100%;background:linear-gradient(180deg,rgba(170,182,204,0),rgba(170,182,204,.5))}
+.ny-bb>em{position:absolute;bottom:-4px;height:7px;border-radius:2px;background:linear-gradient(180deg,#C9D3E3,#7C8AA3)}
+.ny-bb>b{position:absolute;top:calc(100% + 2px);border-radius:50%}
+.ny-bb>b::after{content:"";position:absolute;left:22%;top:16%;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1.5px)}
+.ny-spark{position:absolute;animation:nySpark var(--d) ease-in-out var(--dl) infinite}
+.ny-hat{position:absolute;left:-11px;top:-27px;width:26px;height:24px;transform:rotate(-14deg);overflow:visible}
+.hero-actions .btn-primary{position:relative}
+.ny-cap{position:absolute;left:18px;right:18px;top:-8px;height:15px;pointer-events:none}
+.ny-cap svg{display:block;width:100%;height:100%}
+.ny-drift{position:absolute;left:28px;right:28px;top:-11px;height:20px;z-index:2;pointer-events:none}
+.ny-drift svg{display:block;width:100%;height:100%}
+.ny-ribbon{position:absolute;right:clamp(18px,3vw,34px);top:-16px;z-index:3;align-items:center;gap:8px;height:32px;padding:0 14px 0 10px;border-radius:999px;background:linear-gradient(135deg,#FFC861,#FF9A4D);color:#2A1A06;font:800 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(255,154,77,.35);pointer-events:none;white-space:nowrap}
+.ny-on .ny-ribbon{display:inline-flex}
+.ny-ribbon svg{width:16px;height:16px;fill:none;stroke:#2A1A06;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ny-paused .ny-bb,.ny-paused .ny-spark,.ny-paused .ny-fir circle,.ny-paused .ny-badge{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ny-bb,.ny-spark{animation:none!important}}
+/* Контент hero — над ялинками (ялинки z-index:1): position:relative без зсувів, розкладка не змінюється */
+.ny-on .hero:not(#top)>.wrap,.ny-on .hero:not(#top)>.container,.ny-on .hero-inner,.ny-on .av-hero>.container{position:relative;z-index:2}
+.ny-hat{max-width:none}
