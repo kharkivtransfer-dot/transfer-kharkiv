@@ -154,7 +154,7 @@
     var meta = window.metaLeadMeta ? window.metaLeadMeta() : {};
     cbSending = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Відправляємо...';
     try {
-      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta)) });
+      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta, window.TKPromo ? TKPromo.payload($('#cbForm')) : {})) });
       if (res.ok) {
         trackEvent('Lead', { content_name: 'callback' }, { eventID: meta.event_id });
         $('#callbackModal').classList.add('sent');

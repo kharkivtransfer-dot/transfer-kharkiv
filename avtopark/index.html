@@ -620,6 +620,7 @@ section { position: relative; padding: var(--section-y) 0; }
 .promo .card5 .lg b { font: 700 12px var(--f-display); letter-spacing: .07em; color: #fff; }
 .promo .card5 .lg span { font: 800 7px var(--f-body); letter-spacing: .53em; color: rgba(255,255,255,.75); }
 .promo .card5 .pc { position: absolute; right: 22px; bottom: 14px; font: 800 76px/1 var(--f-display); letter-spacing: -.05em; color: #fff; }
+.promo .card5 .nc { position: absolute; left: 22px; top: 46px; font: 700 13px var(--f-mono); letter-spacing: .12em; color: #FFE3A6; }
 .promo .card5 .cp { position: absolute; left: 22px; bottom: 20px; width: 34px; height: 24px; border-radius: 5px; background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.2)); }
 .promo .e { margin-top: 30px; font: 800 11px var(--f-body); letter-spacing: .24em; color: var(--blue-2); }
 .promo h2 { margin-top: 12px; font-size: clamp(26px,3vw,32px); line-height: 1.1; letter-spacing: -.03em; }
@@ -813,6 +814,9 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
   .check circle, .check path { stroke-dashoffset: 0; }
 }
 </style>
+<!-- tk-kit -->
+<link rel="stylesheet" href="/promo.css?v=e17c6408">
+<!-- /tk-kit -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1768,7 +1772,7 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
     var meta = window.metaLeadMeta ? window.metaLeadMeta() : {};
     cbSending = true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Відправляємо...';
     try {
-      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta)) });
+      var res = await fetch(API + '/callback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ name: name, phone: phoneRaw.trim(), honeypot: '' }, meta, window.TKPromo ? TKPromo.payload($('#cbForm')) : {})) });
       if (res.ok) {
         trackEvent('Lead', { content_name: 'callback' }, { eventID: meta.event_id });
         $('#callbackModal').classList.add('sent');
@@ -2097,5 +2101,8 @@ body.pf-lock { position: fixed; left: 0; right: 0; overflow: hidden; }
 })();
 
 </script>
+<!-- tk-kit-js -->
+<script src="/promo.js?v=71fd452b" defer></script>
+<!-- /tk-kit-js -->
 </body>
 </html>
