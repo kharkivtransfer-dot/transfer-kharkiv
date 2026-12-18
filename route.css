@@ -261,6 +261,18 @@ section { position: relative; padding: var(--section-y) 0; }
 .toast.success { border-color: rgba(52,199,89,.5); }
 @media (max-width: 1079px) { .toast { bottom: 100px; } }
 
+.field { display: block; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field > label, .field > .lbl { display: block; margin-bottom: 8px; font: 700 11px var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); }
+.inp { width: 100%; height: 54px; padding: 0 16px; border-radius: var(--r-input); border: 1px solid rgba(170,182,204,.14); background: rgba(8,16,30,.55); color: var(--fg); font: 500 16px var(--f-body); outline: none; color-scheme: dark; transition: border-color .25s, background .25s, box-shadow .25s; -webkit-appearance: none; appearance: none; }
+.inp:focus { border-color: var(--blue-2); background: rgba(8,16,30,.85); box-shadow: 0 0 0 4px rgba(91,134,240,.16); }
+.inp.num { font-variant-numeric: tabular-nums; }
+textarea.inp { height: auto; padding: 15px 16px; font-size: 15px; line-height: 1.6; resize: none; }
+select.inp { padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235B86F0' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 18px center; cursor: pointer; }
+select.inp option { background: var(--ink); color: var(--fg); }
+.field.err .inp { box-shadow: 0 0 0 1.5px var(--orange); }
+.f-err { display: none; margin-top: 7px; font: 600 12px var(--f-body); color: var(--orange); }
+.field.err .f-err { display: block; }
 
 /* ============ ROUTE PAGES (markup of the SEO pages, homepage look) ============ */
 /* the pages' inline styles use the old light-theme variables — point them at the dark tokens */
