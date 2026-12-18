@@ -16,6 +16,11 @@ KNOWN_PRICES = {
     'taksi-kyiv-kharkiv': 15950, 'taksi-kharkiv-poltava': 4950,
     'taksi-kharkiv-kramatorsk': 16500, 'taksi-kharkiv-sumy': 8580,
     'taksi-kharkiv-kremenchuk': 8470, 'taksi-kyiv-kramatorsk': 31680,
+    'taksi-kharkiv-balakliya': 3500, 'taksi-balakliya-kharkiv': 3500,
+    'taksi-kharkiv-martove': 3500, 'taksi-martove-kharkiv': 3500,
+    'taksi-kharkiv-izium': 4500, 'taksi-izium-kharkiv': 4500,
+    'taksi-kharkiv-barvenkove': 5950, 'taksi-barvenkove-kharkiv': 5950,
+    'taksi-kharkiv-blyznyuky': 5950, 'taksi-blyznyuky-kharkiv': 5950,
 }
 
 pages = list(BASE.rglob('taksi-*/index.html'))
