@@ -43,8 +43,8 @@ if (!window.__metaPixelInit) {
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
-    var ch = /^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
-      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '';
+    var ch = a.getAttribute('data-contact') || (/^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
+      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '');
     if (ch) window.trackEvent('Contact', { content_name: ch });
   }, true);
 }
@@ -898,7 +898,7 @@ select.inp option { background: var(--ink); color: var(--fg); }
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/promo.css?v=e17c6408">
+<link rel="stylesheet" href="/promo.css?v=e6a5318b">
 <link rel="stylesheet" href="/ny.css?v=e47ebea4">
 <!-- /tk-kit -->
 </head>
@@ -954,7 +954,7 @@ select.inp option { background: var(--ink); color: var(--fg); }
   <div class="ny-deco ny-baubles" data-ny="baubles" aria-hidden="true"><div class="ny-bb" style="left:22px;height:92px;--d:5.2s;--dl:0s"><i></i><em style="left:-4px;width:10px"></em><b style="left:-14px;width:30px;height:30px;background:radial-gradient(circle at 34% 30%,#fff 0,#5B86F0 38%,#1E3D8F 100%);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 30px #5B86F066"></b></div><div class="ny-bb" style="left:96px;height:168px;--d:6.4s;--dl:-1.3s"><i></i><em style="left:-6px;width:15px"></em><b style="left:-21px;width:44px;height:44px;background:radial-gradient(circle at 34% 30%,#fff 0,#FFC861 38%,#B9741C 100%);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 30px #FFC86166"></b></div><div class="ny-bb" style="left:176px;height:126px;--d:5.8s;--dl:-2.6s"><i></i><em style="left:-5px;width:12px"></em><b style="left:-17px;width:36px;height:36px;background:radial-gradient(circle at 34% 30%,#fff 0,#EEF2F7 38%,#8A9BB8 100%);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 30px rgba(238,242,247,.25)"></b></div><div class="ny-bb" style="left:250px;height:70px;--d:4.9s;--dl:-3.9s"><i></i><em style="left:-3px;width:9px"></em><b style="left:-12px;width:26px;height:26px;background:radial-gradient(circle at 34% 30%,#fff 0,#FF7A45 38%,#A8361A 100%);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 30px #FF7A4566"></b></div><svg class="ny-spark" width="14" height="14" viewBox="0 0 24 24" style="left:60px;top:40px;--d:3.2s;--dl:0s"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FFE3A6"/></svg><svg class="ny-spark" width="10" height="10" viewBox="0 0 24 24" style="left:140px;top:20px;--d:4.1s;--dl:-0.9s"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FFE3A6"/></svg><svg class="ny-spark" width="12" height="12" viewBox="0 0 24 24" style="left:230px;top:150px;--d:3.6s;--dl:-1.8s"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FFE3A6"/></svg><svg class="ny-spark" width="9" height="9" viewBox="0 0 24 24" style="left:10px;top:200px;--d:4.6s;--dl:-2.7s"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FFE3A6"/></svg><svg class="ny-spark" width="11" height="11" viewBox="0 0 24 24" style="left:200px;top:250px;--d:3.9s;--dl:-3.6s"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FFE3A6"/></svg></div>
   <div class="container">
     <div class="hero-copy">
-      <!-- tk-badge --><div class="ny-badge-wrap in-1"><div class="ny-badge" data-ny="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.5 9.6l3.2.9-.9 3.2M20.5 9.6l-3.2.9.9 3.2"/></svg>З Новим 2027 роком! <a href="#booking" data-promo="NEW2027">NEW2027 · −10%</a></div></div><!-- /tk-badge -->
+      <!-- tk-badge --><div class="ny-badge-wrap in-1"><div class="ny-badge" data-ny="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.5 9.6l3.2.9-.9 3.2M20.5 9.6l-3.2.9.9 3.2"/></svg>З Новим 2027 роком! <a href="https://t.me/transferkh_bot?start=ny2027" target="_blank" rel="noopener" class="ny-tg" data-contact="telegram_promo">🎁 Новорічна знижка −10% — у нашому Telegram-боті</a></div></div><!-- /tk-badge -->
       <span class="eyebrow in-1">Міжміське таксі · Україна та Європа</span>
       <h1 class="in-2">Міжміське таксі — поїздки по <span class="grad-text">Україні та Європі</span></h1>
       <p class="hero-sub in-3">Заберемо з будь-якої точки й довеземо просто до дверей — у будь-якому місті України або країні Європи. Фіксована ціна за маршрут, без прихованих доплат.</p>
@@ -1062,7 +1062,7 @@ select.inp option { background: var(--ink); color: var(--fg); }
           </div>
           <div class="field full tk-promo" data-ny="promo">
             <label for="promo">Промокод на знижку</label>
-            <div class="tk-promo-row"><span class="tk-promo-inp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7C9 7 7.5 5.6 7.5 4.3 7.5 3 9 2.5 10 3.2 11 4 12 7 12 7zm0 0c3 0 4.5-1.4 4.5-2.7 0-1.3-1.5-1.8-2.5-1.1C13 4 12 7 12 7z"/></svg><input id="promo" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Наприклад, NEW2027" enterkeyhint="done"></span><button type="button" class="tk-promo-btn">Застосувати</button></div>
+            <div class="tk-promo-row"><span class="tk-promo-inp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4z M3 7h18v4H3z M12 7v14 M12 7C9 7 7.5 5.6 7.5 4.3 7.5 3 9 2.5 10 3.2 11 4 12 7 12 7zm0 0c3 0 4.5-1.4 4.5-2.7 0-1.3-1.5-1.8-2.5-1.1C13 4 12 7 12 7z"/></svg><input id="promo" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Код з Telegram-бота" enterkeyhint="done"></span><button type="button" class="tk-promo-btn">Застосувати</button></div>
             <span class="tk-promo-msg" role="status" aria-live="polite"></span>
           </div>
           <input type="text" name="website" id="hp_field" class="hp" autocomplete="off" tabindex="-1" aria-hidden="true">
@@ -1749,11 +1749,11 @@ select.inp option { background: var(--ink); color: var(--fg); }
 
   <div class="dlg wide promo" id="exit-popup" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <button type="button" class="x" data-action="closeModal" aria-label="Закрити"><svg><use href="#i-x"/></svg></button>
-    <div class="card5" aria-hidden="true"><div class="lg"><b>TRANSFER</b><span>KHARKIV</span></div><div class="nc">NEW2027</div><div class="cp"></div><div class="pc">10%</div></div>
+    <div class="card5" aria-hidden="true"><div class="lg"><b>TRANSFER</b><span>KHARKIV</span></div><div class="cp"></div><div class="pc">10%</div></div>
     <div class="e">НОВОРІЧНА ПРОПОЗИЦІЯ</div>
-    <h2 id="promoTitle">Знижка 10% за промокодом NEW2027</h2>
-    <p>Введіть промокод у формі замовлення — і вартість поїздки одразу стане на 10% меншою. Діє до 15 січня 2027 року.</p>
-    <a href="#booking" class="btn btn-primary" data-action="closeModal" data-promo="NEW2027">Замовити зі знижкою →</a>
+    <h2 id="promoTitle">Новорічна знижка 10%</h2>
+    <p>Приєднуйтесь до нашого Telegram-бота — і отримайте промокод на знижку 10% на поїздку. Акція діє до 4 січня 2027 року.</p>
+    <a href="https://t.me/transferkh_bot?start=ny2027" target="_blank" rel="noopener" class="btn btn-primary" data-contact="telegram_promo">Отримати знижку в боті</a>
     <a href="tel:+380633094949" class="alt">або зателефонувати: +38 063 309 49 49</a>
   </div>
 </div>
@@ -2576,7 +2576,7 @@ select.inp option { background: var(--ink); color: var(--fg); }
 })();
 </script>
 <!-- tk-kit-js -->
-<script src="/promo.js?v=71fd452b" defer></script>
+<script src="/promo.js?v=be365ea7" defer></script>
 <script src="/ny.js?v=71a4ce7a" defer></script>
 <!-- /tk-kit-js -->
 </body>

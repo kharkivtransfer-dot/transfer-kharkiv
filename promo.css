@@ -27,8 +27,9 @@
 .tk-old s{font:600 20px/1 Geologica,system-ui,sans-serif;color:#5E6B7E;font-variant-numeric:tabular-nums;text-decoration-color:#FF7A45;text-decoration-thickness:2px}
 .tk-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(52,199,89,.12);border:1px solid rgba(52,199,89,.35);font:700 11px/1 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.08em;color:#5FD47E;white-space:nowrap}
 .card .tk-old{margin:14px 0 -6px}
-/* бейдж «З Новим 2027 роком! NEW2027 · −10%» (вигляд — .ny-badge з ny.css) */
+/* бейдж «З Новим 2027 роком! 🎁 Новорічна знижка −10% — у нашому Telegram-боті» (вигляд — .ny-badge з ny.css) */
 .ny-badge-wrap{margin-bottom:22px}
 .ny-badge svg{flex:none;width:16px;height:16px;fill:none;stroke:#FFC861;stroke-width:1.8;stroke-linecap:round}
 .ny-badge a{cursor:pointer}
+.ny-badge a.ny-tg{height:auto;min-height:30px;padding:6px 12px;font:700 12.5px/1.25 Manrope,system-ui,sans-serif;letter-spacing:0;text-align:left}
 @media (max-width:767px){.ny-badge-wrap{margin-bottom:16px}.ny-badge{font-size:12px;gap:8px;padding-left:12px}}

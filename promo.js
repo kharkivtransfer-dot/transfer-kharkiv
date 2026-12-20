@@ -1,5 +1,6 @@
-/* Transfer Kharkiv — промокод на знижку: поле у формах, перевірка через API бота, бейдж і попап «NEW2027».
-   Від дати не залежить. Код перевіряє сервер (/promo/validate); у заявку йде promo_code, знижку рахує бот. */
+/* Transfer Kharkiv — промокод на знижку: поле у формах, перевірка через API бота, ?promo=КОД в адресі.
+   Від дати не залежить. Код перевіряє сервер (/promo/validate); у заявку йде promo_code, знижку рахує бот.
+   Сам код на сайті не показуємо — його видає Telegram-бот (кнопка «Замовити поїздку» → /?promo=КОД#booking). */
 (function () {
   'use strict';
   var API = 'https://web-production-a94ea.up.railway.app';
@@ -94,7 +95,7 @@
   /* ---------- поле у формі обратного звонка (#cbForm) — модалка прихована, тож вставка не зсуває сторінку ---------- */
   function fieldHTML(id) {
     return '<label for="' + id + '">Промокод на знижку</label><div class="tk-promo-row"><span class="tk-promo-inp">' + GIFT +
-      '<input id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Наприклад, NEW2027" enterkeyhint="done"></span>' +
+      '<input id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Код з Telegram-бота" enterkeyhint="done"></span>' +
       '<button type="button" class="tk-promo-btn">Застосувати</button></div><span class="tk-promo-msg" role="status" aria-live="polite"></span>';
   }
   var cb = document.getElementById('cbForm');
@@ -175,7 +176,23 @@
     });
   }
 
-  var pending = ss.get(PENDING);
-  if (pending) { ss.del(PENDING); use(pending); }
+  // ?promo=КОД (посилання з бота): підставити й перевірити, з адреси прибрати (якір #booking лишається)
+  var fromUrl = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    fromUrl = norm(q.get('promo'));
+    if (q.has('promo') && history.replaceState) {
+      q.delete('promo');
+      var rest = q.toString();
+      history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    }
+  } catch (e) {}
+
+  var pending = fromUrl || ss.get(PENDING);
+  if (pending) {
+    ss.del(PENDING);
+    if (fromUrl && !document.getElementById('bookingForm')) { ss.set(PENDING, fromUrl); location.replace('/#booking'); }
+    else use(pending);
+  }
   else if (state) render();
 })();

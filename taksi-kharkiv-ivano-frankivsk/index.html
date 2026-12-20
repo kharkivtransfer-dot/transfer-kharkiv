@@ -43,8 +43,8 @@ if (!window.__metaPixelInit) {
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
-    var ch = /^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
-      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '';
+    var ch = a.getAttribute('data-contact') || (/^tel:/i.test(h) ? 'phone' : /^(https?:)?\/\/(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram'
+      : /^(https?:)?\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|^whatsapp:/i.test(h) ? 'whatsapp' : /^viber:/i.test(h) ? 'viber' : '');
     if (ch) window.trackEvent('Contact', { content_name: ch });
   }, true);
 }
@@ -96,7 +96,7 @@ src="https://www.facebook.com/tr?id=2396956954169489&ev=PageView&noscript=1"
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/promo.css?v=e17c6408">
+<link rel="stylesheet" href="/promo.css?v=e6a5318b">
 <link rel="stylesheet" href="/ny.css?v=e47ebea4">
 <!-- /tk-kit -->
 </head>
@@ -147,7 +147,7 @@ src="https://www.facebook.com/tr?id=2396956954169489&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <!-- tk-badge --><div class="ny-badge-wrap"><div class="ny-badge" data-ny="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.5 9.6l3.2.9-.9 3.2M20.5 9.6l-3.2.9.9 3.2"/></svg>З Новим 2027 роком! <a href="/#booking" data-promo="NEW2027">NEW2027 · −10%</a></div></div><!-- /tk-badge -->
+        <!-- tk-badge --><div class="ny-badge-wrap"><div class="ny-badge" data-ny="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.5 9.6l3.2.9-.9 3.2M20.5 9.6l-3.2.9.9 3.2"/></svg>З Новим 2027 роком! <a href="https://t.me/transferkh_bot?start=ny2027" target="_blank" rel="noopener" class="ny-tg" data-contact="telegram_promo">🎁 Новорічна знижка −10% — у нашому Telegram-боті</a></div></div><!-- /tk-badge -->
         <div class="eyebrow">Міжміське таксі</div>
         <h1>Таксі Харків —<br><em>Івано-Франківськ</em></h1>
         <p class="hero-sub">Фіксована ціна за весь автомобіль, досвідчені водії, кліматконтроль. Без прихованих доплат.</p>
@@ -461,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 <!-- tk-kit-js -->
-<script src="/promo.js?v=71fd452b" defer></script>
+<script src="/promo.js?v=be365ea7" defer></script>
 <script src="/ny.js?v=71a4ce7a" defer></script>
 <!-- /tk-kit-js -->
 </body>
